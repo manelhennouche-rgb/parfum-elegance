@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Inscription | Parfum Elégance</title>
+
+    <link rel="stylesheet" href="../style/global.css">
+    <link rel="stylesheet" href="../style/connexion.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <nav class="navbar">
+
+            <h1 class="logo">Parfum Élégance</h1>
+            <div class="hamburger" id="hamburger">
+                ☰
+            </div>
+            <div class="menu" id="menu">
+                <a href="../index.html" class="navlinks">Accueil</a>
+                <a href="products.html" class="navlinks">Produits</a>
+                <a href="commande.html" class="navlinks" id="validerCommande">Commande</a>
+                <a href="connexion.html" class="navlinks" id="loginLink">Connexion</a>
+                <a href="panier.html" class="navlinks">Panier 🛒</a>
+                <a href="#" id="logoutBtn" style="display:none;">
+                    Déconnexion
+                </a>
+                <span id="userInfo"></span>
+            </div>
+
+        </nav>
+
+    </header>
+
+    <section class="connexion-page">
+
+        <div class="login-container">
+
+            <h2>Créer un compte</h2>
+
+            <p class="login-subtitle">
+                Rejoignez l’univers élégant de nos parfums.
+            </p>
+
+            <form id="formInscription">
+
+                <div class="input-group">
+                    <label>Nom complet</label>
+                    <input id="nom" type="text" placeholder="Entrer votre nom" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input id="email" type="email" placeholder="Entrer votre email" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Mot de passe</label>
+                    <input id="password" type="password" placeholder="Créer un mot de passe" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Confirmer le mot de passe</label>
+                    <input id="confirmPassword" type="password" placeholder="Confirmer votre mot de passe" required>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    S'inscrire
+                </button>
+
+            </form>
+
+            <p class="register-text">
+                Vous avez déjà un compte ?
+                <a href="connexion.html">Se connecter</a>
+            </p>
+
+        </div>
+
+    </section>
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-col">
+                <h2 class="footer-logo">Parfum Élégance</h2>
+
+                <p class="footer-desc">
+                    Des fragrances d'exception pour révéler votre élégance et votre personnalité.
+                </p>
+
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                    <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a>
+                    <a href="#"><i class="fab fa-tiktok"></i> TikTok</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Navigation</h3>
+
+                <a href="../index.html">Accueil</a>
+                <a href="products.html">Produits</a>
+                <a href="panier.html">Panier</a>
+                <a href="commande.html">Commande</a>
+                <a href="connexion.html">Connexion</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>Informations</h3>
+
+                <p>Livraison dans toute l'Algérie</p>
+                <p>Paiement à la livraison</p>
+                <p>Paiement par carte bancaire</p>
+                <p>Produits authentiques</p>
+                <p>Service client 7j/7</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact</h3>
+
+                <p>📍 Blida, Algérie</p>
+                <p>📞 +213 555 00 00 00</p>
+                <p>✉ contact@parfumelegance.com</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                © 2026 Parfum Élégance - Tous droits réservés
+            </p>
+        </div>
+
+    </footer>
+
+
+    <script>
+
+        const form = document.getElementById("formInscription");
+
+        form.addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            const nom =
+                document.querySelector("#nom").value;
+
+            const email =
+                document.querySelector("#email").value;
+
+            const password =
+                document.querySelector("#password").value;
+
+            const confirmPassword =
+                document.querySelector("#confirmPassword").value;
+
+            const regexNom =
+                /^[A-Za-zÀ-ÿ\s]{3,30}$/;
+
+            const regexEmail =
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            const regexPassword =
+                /^(?=.*[A-Z])(?=.*\d).{6,}$/;
+
+            if (!regexNom.test(nom)) {
+                alert("Nom invalide");
+                return;
+            }
+
+            if (!regexEmail.test(email)) {
+                alert("Email invalide");
+                return;
+            }
+
+            if (!regexPassword.test(password)) {
+                alert("Mot de passe faible");
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alert("Les mots de passe ne correspondent pas");
+                return;
+            }
+            let utilisateurs =
+                JSON.parse(localStorage.getItem("utilisateurs")) || [];
+            utilisateurs.push({
+                nom,
+                email,
+                password
+            });
+
+            localStorage.setItem(
+                "utilisateurs",
+                JSON.stringify(utilisateurs)
+            );
+
+            alert("Compte créé avec succès");
+
+            window.location.href =
+                "connexion.html";
+
+        });
+
+    </script>
+    <script src="../javascript/app.js"></script>
+</body>
+
+</html>

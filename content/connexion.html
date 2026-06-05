@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="../style/global.css">
+   <link rel="stylesheet" href="../style/connexion.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+   <title>Connexion | Parfum Elégance</title>
+</head>
+
+<body>
+   <header class="header">
+      <nav class="navbar">
+         <h1 class="logo">Parfum Élégance</h1>
+         <div class="hamburger" id="hamburger">
+            ☰
+         </div>
+         <div class="menu" id="menu">
+            <a href="../index.html" class="navlinks">Accueil</a>
+            <a href="../content/products.html" class="navlinks">Produits</a>
+            <a href="../content/commande.html" class="navlinks" id="validerCommande">Commande</a>
+            <a href="../content/connexion.html" class="navlinks" id="loginLink">Connexion</a>
+            <a href="../content/panier.html" class="navlinks">Panier 🛒</a>
+            <a href="#" id="logoutBtn" style="display:none;">
+               Déconnexion
+            </a>
+            <span id="userInfo"></span>
+         </div>
+      </nav>
+   </header>
+
+   <section class="connexion-page">
+
+      <div class="login-container">
+
+         <h2>Bienvenue</h2>
+
+         <p class="login-subtitle">
+            Connectez-vous pour accéder à votre univers parfumé.
+         </p>
+
+         <form id="formConnexion">
+
+            <div class="input-group">
+               <label>Email</label>
+               <input id="email" type="email" placeholder="Entrer votre email" required>
+            </div>
+
+            <div class="input-group">
+               <label>Mot de passe</label>
+               <input id="password" type="password" placeholder="Entrer votre mot de passe" required>
+            </div>
+
+            <button type="submit" class="btn-login">
+               Se connecter
+            </button>
+
+         </form>
+
+         <p class="register-text">
+            Vous n'avez pas de compte ?
+            <a href="../content/inscription.html">Créer un compte</a>
+         </p>
+
+      </div>
+
+   </section>
+   <footer class="footer">
+
+      <div class="footer-container">
+
+         <div class="footer-col">
+            <h2 class="footer-logo">Parfum Élégance</h2>
+
+            <p class="footer-desc">
+               Des fragrances d'exception pour révéler votre élégance et votre personnalité.
+            </p>
+
+            <div class="footer-social">
+               <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+               <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a>
+               <a href="#"><i class="fab fa-tiktok"></i> TikTok</a>
+            </div>
+         </div>
+
+         <div class="footer-col">
+            <h3>Navigation</h3>
+
+            <a href="../index.html">Accueil</a>
+            <a href="products.html">Produits</a>
+            <a href="panier.html">Panier</a>
+            <a href="commande.html">Commande</a>
+            <a href="connexion.html">Connexion</a>
+         </div>
+
+         <div class="footer-col">
+            <h3>Informations</h3>
+
+            <p>Livraison dans toute l'Algérie</p>
+            <p>Paiement à la livraison</p>
+            <p>Paiement par carte bancaire</p>
+            <p>Produits authentiques</p>
+            <p>Service client 7j/7</p>
+         </div>
+
+         <div class="footer-col">
+            <h3>Contact</h3>
+
+            <p>📍 Blida, Algérie</p>
+            <p>📞 +213 555 00 00 00</p>
+            <p>✉ contact@parfumelegance.com</p>
+         </div>
+
+      </div>
+
+      <div class="footer-bottom">
+         <p>
+            © 2026 Parfum Élégance - Tous droits réservés
+         </p>
+      </div>
+
+   </footer>
+
+
+
+   <script>
+
+      const formConnexion =
+         document.getElementById("formConnexion");
+
+      formConnexion.addEventListener("submit", function (e) {
+
+         e.preventDefault();
+
+         const email =
+            document.querySelector("#email").value;
+
+         const password =
+            document.querySelector("#password").value;
+         const utilisateurs =
+            JSON.parse(localStorage.getItem("utilisateurs")) || [];
+
+         const utilisateur =
+            utilisateurs.find(u =>
+               u.email === email &&
+               u.password === password
+            );
+
+         if (utilisateur) {
+
+            localStorage.setItem(
+               "session",
+               JSON.stringify(utilisateur)
+            );
+
+            alert("Connexion réussie");
+
+            window.location.href =
+               "../index.html";
+
+         } else {
+
+            alert("Email ou mot de passe incorrect");
+
+         }
+
+      });
+
+   </script>
+   <script src="../javascript/app.js"></script>
+</body>
+
+</html>

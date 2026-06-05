@@ -1,0 +1,25 @@
+.btn-supprimer {
+   width: 85%;
+   margin: 10px auto 20px;
+   display: block;
+   padding: 10px;
+   background: crimson;
+   color: white;
+   border: none;
+   border-radius: 25px;
+   cursor: pointer;
+   font-weight: bold;
+   transition: 0.3s;
+}
+
+.btn-supprimer:hover {
+   background: darkred;
+   transform: translateY(-2px);
+}
+.products-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+

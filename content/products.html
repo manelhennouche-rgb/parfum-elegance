@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style/global.css">
+  <link rel="stylesheet" href="../style/produits.css">
+  <title>Produits | Parfum Elégance</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <nav class="navbar">
+      <h1 class="logo">Parfum Élégance</h1>
+      <div class="hamburger" id="hamburger">
+        ☰
+      </div>
+      <div class="menu" id="menu">
+        <a href="../index.html" class="navlinks">Accueil</a>
+        <a href="../content/products.html" class="navlinks">Produits</a>
+        <a href="../content/commande.html" class="navlinks" id="validerCommande">Commande</a>
+        <a href="../content/connexion.html" class="navlinks" id="loginLink">Connexion</a>
+        <a href="../content/panier.html" class="navlinks">Panier 🛒 <span id="countPanier"></span></a>
+
+        <a href="#" id="logoutBtn" style="display:none;">
+          Déconnexion
+        </a>
+        <span id="userInfo"></span>
+      </div>
+    </nav>
+  </header>
+
+  <section class="products-page">
+    <h2 class="section-title">Collection Exclusive</h2>
+
+    <p class="section-subtitle">
+      Découvrez nos créations olfactives pensées pour l’élégance et la distinction.
+    </p>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filtrerProduits('all')">Tous</button>
+      <button class="filter-btn" onclick="filtrerProduits('homme')">Homme</button>
+      <button class="filter-btn" onclick="filtrerProduits('femme')">Femme</button>
+      <button class="filter-btn" onclick="filtrerProduits('mixte')">Mixte</button>
+    </div>
+
+    <div class="products-container" id="produits-container"></div>
+  </section>
+  <footer class="footer">
+
+    <div class="footer-container">
+
+      <div class="footer-col">
+        <h2 class="footer-logo">Parfum Élégance</h2>
+
+        <p class="footer-desc">
+          Des fragrances d'exception pour révéler votre élégance et votre personnalité.
+        </p>
+
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+          <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a>
+          <a href="#"><i class="fab fa-tiktok"></i> TikTok</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Navigation</h3>
+
+        <a href="../index.html">Accueil</a>
+        <a href="products.html">Produits</a>
+        <a href="panier.html">Panier</a>
+        <a href="commande.html">Commande</a>
+        <a href="connexion.html">Connexion</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Informations</h3>
+
+        <p>Livraison dans toute l'Algérie</p>
+        <p>Paiement à la livraison</p>
+        <p>Paiement par carte bancaire</p>
+        <p>Produits authentiques</p>
+        <p>Service client 7j/7</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact</h3>
+
+        <p>📍 Blida, Algérie</p>
+        <p>📞 +213 555 00 00 00</p>
+        <p>✉ contact@parfumelegance.com</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        © 2026 Parfum Élégance - Tous droits réservés
+      </p>
+    </div>
+
+  </footer>
+  <script src="../javascript/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../style/global.css">
+  <link rel="stylesheet" href="../style/commande.css">
+  <title>Commande | Parfum Elégance</title>
+</head>
+
+
+<body>
+
+  <header class="header">
+    <nav class="navbar">
+      <h1 class="logo">Parfum Élégance</h1>
+      <div class="hamburger" id="hamburger">
+        ☰
+      </div>
+
+
+      <div class="menu" id="menu">
+        <a href="../index.html" class="navlinks">Accueil</a>
+        <a href="products.html" class="navlinks">Produits</a>
+        <a href="commande.html" class="navlinks" id="validerCommande">Commande</a>
+        <a href="connexion.html" class="navlinks" id="loginLink">Connexion</a>
+        <a href="panier.html" class="navlinks">Panier 🛒<span id="countPanier"></span>
+        </a>
+        <a href="#" id="logoutBtn" style="display:none;">
+          Déconnexion
+        </a>
+        <span id="userInfo"></span>
+      </div>
+    </nav>
+  </header>
+
+  <section class="commande-page">
+    <div class="checkout-container">
+      <div class="header-commande">
+        <h2>Votre Commande</h2>
+      </div>
+
+      <div class="section">
+        <table class="order-summary">
+          <thead>
+            <tr>
+              <th>Produit</th>
+              <th style="text-align: right;">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+          </tbody>
+        </table>
+
+        <hr>
+
+        <form>
+          <div class="form-group">
+            <label>Nom complet</label>
+            <input id="nomCommande" type="text" placeholder="Ex: Aissa Ali">
+          </div>
+
+          <div class="form-group">
+            <label>Adresse de livraison</label>
+            <input id="adresse" type="text" placeholder="Votre adresse précise">
+          </div>
+
+          <div class="form-group">
+            <label>Wilaya/Ville</label>
+            <select>
+              <option></option>
+              <option>ALGER</option>
+              <option>BLIDA</option>
+              <option>ORAN</option>
+              <option>CONSTANTINE</option>
+              <option>TIZI OUZOU</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Téléphone</label>
+            <input id="telephone" type="tel" placeholder="0XXX XX XX XX">
+          </div>
+
+          <div class="form-group">
+            <label>Mode de paiement</label>
+            <select>
+              <option>Paiement à la livraison</option>
+              <option>Carte bancaire (CIB/Edahabia)</option>
+            </select>
+          </div>
+
+          <button id="btnCommande" type="button" class="btn-confirm">CONFIRMER LA COMMANDE</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <footer class="footer">
+
+    <div class="footer-container">
+
+      <div class="footer-col">
+        <h2 class="footer-logo">Parfum Élégance</h2>
+
+        <p class="footer-desc">
+          Des fragrances d'exception pour révéler votre élégance et votre personnalité.
+        </p>
+
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+          <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a>
+          <a href="#"><i class="fab fa-tiktok"></i> TikTok</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Navigation</h3>
+
+        <a href="../index.html">Accueil</a>
+        <a href="products.html">Produits</a>
+        <a href="panier.html">Panier</a>
+        <a href="commande.html">Commande</a>
+        <a href="connexion.html">Connexion</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Informations</h3>
+
+        <p>Livraison dans toute l'Algérie</p>
+        <p>Paiement à la livraison</p>
+        <p>Paiement par carte bancaire</p>
+        <p>Produits authentiques</p>
+        <p>Service client 7j/7</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact</h3>
+
+        <p>📍 Blida, Algérie</p>
+        <p>📞 +213 555 00 00 00</p>
+        <p>✉ contact@parfumelegance.com</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        © 2026 Parfum Élégance - Tous droits réservés
+      </p>
+    </div>
+
+  </footer>
+
+  <script>
+    let panier = JSON.parse(localStorage.getItem("panier")) || [];
+    let tbody = document.querySelector(".order-summary tbody");
+
+    if (tbody) {
+      tbody.innerHTML = "";
+      let total = 0;
+
+      panier.forEach(item => {
+        let tr = document.createElement("tr");
+
+        let prix = parseInt(item.prix.replace(/\s/g, ""));
+        let quantite = item.quantite || 1;
+        let totalProduit = prix * quantite;
+
+        tr.innerHTML = `
+            <td>${item.nom} x${quantite}</td>
+            <td style="text-align:right;">${totalProduit.toLocaleString()} DA</td>
+        `;
+
+        tbody.appendChild(tr);
+        total += totalProduit;
+      });
+
+      let trTotal = document.createElement("tr");
+      trTotal.innerHTML = `
+        <td style="padding-top:25px;"><strong>Total Général</strong></td>
+        <td style="text-align:right; padding-top:25px;"><strong>${total.toLocaleString()} DA</strong></td>
+    `;
+
+      tbody.appendChild(trTotal);
+    }
+  </script>
+  <script src="../javascript/app.js"></script>
+</body>
+
+
+</html>
